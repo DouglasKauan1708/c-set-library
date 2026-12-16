@@ -150,6 +150,12 @@ set *set_union(set *A, set *B)
     if(A != NULL && B != NULL)
     {
         set *C = clone_set(A);
+
+        if(C == NULL)
+        {
+            return NULL;
+        }
+
         element *p_b = B->first;
 
         while(p_b != NULL)
@@ -169,7 +175,7 @@ set *set_intersection(set *A, set *B)
     if(A != NULL && B != NULL)
     {
         set *C = create_set();
-        
+
         if(C == NULL)
         {
             return NULL;
@@ -192,6 +198,31 @@ set *set_intersection(set *A, set *B)
             }
             
             p_a = p_a->next;
+        }
+
+        return C;
+    }
+
+    return NULL;
+}
+
+set *set_difference(set *A, set *B)
+{
+    if(A != NULL && B != NULL)
+    {
+        set *C = clone_set(A);
+
+        if(C == NULL)
+        {
+            return NULL;
+        }
+
+        element *p_b = B->first;
+
+        while (p_b != NULL)
+        {
+            remove_element(C, p_b->value);
+            p_b = p_b->next;
         }
 
         return C;
