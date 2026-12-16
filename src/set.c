@@ -143,6 +143,28 @@ int cardinality(set *A)
 }
 
 
+/* Set operations functions */
+
+set *set_union(set *A, set *B)
+{
+    if(A != NULL && B != NULL)
+    {
+        set *C = clone_set(A);
+        element *p_b = B->first;
+
+        while(p_b != NULL)
+        {
+            insert_element(C, p_b->value);
+            p_b = p_b->next;
+        }
+
+        return C;
+    }
+
+    return NULL;
+}
+
+
 /* Set verifications functions */
 
 int is_empty(set *A)
