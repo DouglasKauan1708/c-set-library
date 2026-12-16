@@ -231,6 +231,34 @@ set *set_difference(set *A, set *B)
     return NULL;
 }
 
+set *set_symmetric_difference(set *A, set *B)
+{
+    if(A != NULL && B != NULL)
+    {
+        set *C = set_union(A, B);
+        set *D = set_intersection(A, B);
+
+        if(C != NULL && D != NULL)
+        {
+            element *p_d = D->first;
+            while(p_d != NULL)
+            {
+                remove_element(C, p_d->value);
+                p_d = p_d->next;
+            }
+
+            delete_set(D);
+            return C;
+        }
+        
+        delete_set(C);
+        delete_set(D);
+        return NULL;
+    }
+    
+    return NULL;
+}
+
 
 /* Set verifications functions */
 
