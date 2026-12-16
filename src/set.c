@@ -346,9 +346,37 @@ int is_duplicated(set *A, int value)
             }
             p = p->next;
         }
-        
+
         return 0;
     }
 
     return -1; 
+}
+
+void sort_elements(set *A)
+{
+    if(A != NULL)
+    {
+        element *p = NULL;
+        element *q = NULL;
+        int aux;
+
+        for(int i = 0; i < (A->size) - 1; i++)
+        {
+            p = A->first;
+            for(int j = 0; j < (A->size) - i - 1; j++)
+            {
+                q = p->next;
+
+                if(q != NULL && p->value > q->value)
+                {
+                    aux = p->value;
+                    p->value = q->value;
+                    q->value = aux;
+                }
+
+                p = p->next;
+            }
+        }
+    }
 }
