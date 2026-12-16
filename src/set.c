@@ -82,12 +82,28 @@ int insert_element(set *A, int value)
         e_p->value = value;
         e_p->next = NULL;
 
-        e_p->next = A->first;
-        A->first = e_p;
+        if(A->first == NULL)
+        {
+            A->first = e_p;
+        }
+
+        else
+        {
+            element *p = A->first;
+
+            while(p->next != NULL)
+            {
+                p = p->next;
+            }
+
+            p->next = e_p;
+        }
+
         A->size++;
 
         return 1;
     }
+    
     return 0;
 }
 
