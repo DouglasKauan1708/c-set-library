@@ -164,6 +164,42 @@ set *set_union(set *A, set *B)
     return NULL;
 }
 
+set *set_intersection(set *A, set *B)
+{
+    if(A != NULL && B != NULL)
+    {
+        set *C = create_set();
+        
+        if(C == NULL)
+        {
+            return NULL;
+        }
+
+        element *p_a = A->first;
+        element *p_b = NULL;
+
+        while(p_a != NULL)
+        {
+            p_b = B->first;
+            while (p_b != NULL)
+            {
+                if(p_a->value == p_b->value)
+                {
+                    insert_element(C, p_b->value);
+                }
+
+                p_b = p_b->next;
+            }
+            
+            p_a = p_a->next;
+        }
+
+        return C;
+    }
+
+    return NULL;
+}
+
 
 /* Set verifications functions */
 
