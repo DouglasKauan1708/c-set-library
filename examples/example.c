@@ -16,7 +16,7 @@ int main(void)
         return 1;
     }
 
-    printf("Insert the elements to create set A (enter -9999 to end the loop).\n");
+    printf("Insert the elements to create set A (enter -9999 to end the loop): \n");
     while(scanf("%d", &value) == 1 && value != -9999)
     {
         insert_element(A, value);
@@ -25,7 +25,7 @@ int main(void)
 
     printf("===================================================\n");
 
-    printf("Insert the elements to create set B (enter -9999 to end the loop).\n");
+    printf("Insert the elements to create set B (enter -9999 to end the loop): \n");
     while(scanf("%d", &value) == 1 && value != -9999)
     {
         insert_element(B, value);
@@ -43,6 +43,7 @@ int main(void)
         insert_element(B, value);
         print_set(B);
     }
+    printf("\n");
 
     printf("===================================================\n");
 
@@ -55,6 +56,7 @@ int main(void)
         remove_element(A, value);
         print_set(A);
     }
+    printf("\n");
 
     printf("===================================================\n");
 
@@ -66,6 +68,7 @@ int main(void)
     aux = set_union(A, B);
     print_set(aux);
     delete_set(aux);
+    printf("\n");
 
     printf("===================================================\n");
 
@@ -77,6 +80,7 @@ int main(void)
     aux = set_intersection(A, B);
     print_set(aux);
     delete_set(aux);
+    printf("\n");
 
     printf("===================================================\n");
 
@@ -88,6 +92,7 @@ int main(void)
     aux = set_difference(A, B);
     print_set(aux);
     delete_set(aux);
+    printf("\n");
 
     printf("===================================================\n");
 
@@ -99,16 +104,18 @@ int main(void)
     aux = set_symmetric_difference(A, B);
     print_set(aux);
     delete_set(aux);
+    printf("\n");
 
     printf("===================================================\n");
 
     printf("Are sets A and B equal?\n");
-    printf("If 1, then yes; otherwise, if 0, then no; otherwise, a pointer was not initialized.: %d\n", is_equal(A, B));
+    printf("If 1, then yes; otherwise, if 0, then no; otherwise, a pointer was not initialized: %d\n", is_equal(A, B));
+    printf("\n");
 
     printf("===================================================\n");
 
     printf("Is set A empty?\n");
-    printf("If 1, then yes; otherwise, if 0, then no; otherwise, a pointer was not initialized.: %d\n", is_empty(A));
+    printf("If 1, then yes; otherwise, if 0, then no; otherwise, a pointer was not initialized: %d\n", is_empty(A));
 
     delete_set(A);
     delete_set(B);
