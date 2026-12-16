@@ -43,11 +43,11 @@ set *set_symmetric_difference(set *A, set *B);
 
 int is_equal(struct set *A, struct set *B);
 int is_empty(struct set *A);
+int is_duplicated(struct set *A, int value);
 
 
 /* Auxiliary functions */
 
-void remove_duplicates(struct set *A);
 void sort_elements(struct set *A);
 set *clone_set(struct set *A);
 
