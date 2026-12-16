@@ -49,6 +49,6 @@ int is_empty(struct set *A);
 
 void remove_duplicates(struct set *A);
 void sort_elements(struct set *A);
-set *duplicate_set(struct set *A);
+set *clone_set(struct set *A);
 
 #endif
