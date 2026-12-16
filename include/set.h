@@ -24,9 +24,9 @@ void delete_set(set *A);
 
 void print_set(set *A);
 
-int insert_element(set *A, int element);
+int insert_element(set *A, int value);
 
-int remove_element(set *A, int element);
+int remove_element(set *A, int value);
 
 int cardinality(set *A);
 
