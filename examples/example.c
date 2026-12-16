@@ -16,7 +16,7 @@ int main(void)
         return 1;
     }
 
-    printf("Insert the elements to create set A.\n");
+    printf("Insert the elements to create set A (enter -9999 to end the loop).\n");
     while(scanf("%d", &value) == 1 && value != -9999)
     {
         insert_element(A, value);
@@ -25,7 +25,7 @@ int main(void)
 
     printf("===================================================\n");
 
-    printf("Insert the elements to create set B.\n");
+    printf("Insert the elements to create set B (enter -9999 to end the loop).\n");
     while(scanf("%d", &value) == 1 && value != -9999)
     {
         insert_element(B, value);
