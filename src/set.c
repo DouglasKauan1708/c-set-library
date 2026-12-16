@@ -61,3 +61,45 @@ int insert_element(set *A, int value)
     }
     return 0;
 }
+
+int remove_element(set *A, int value)
+{
+    if(A != NULL)
+    {
+        element *q = NULL;
+        element *p = A->first;
+
+        if(p == NULL)
+        {
+            return 0;
+        }
+        
+        while(p != NULL)
+        {
+            
+            if(p->value == value)
+            {
+                
+                if(q == NULL)
+                {
+                    A->first = p->next;
+                }
+
+                else
+                {
+                    q->next = p->next;
+                }
+
+                free(p);
+                A->size--;
+
+                return 1;
+            }
+            
+            q = p;
+            p = p->next;
+        }
+    }
+
+    return 0;
+}
