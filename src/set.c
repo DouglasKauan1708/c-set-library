@@ -331,3 +331,24 @@ int is_empty(set *A)
     }
 
 }
+
+int is_duplicated(set *A, int value)
+{
+    if(A != NULL)
+    {
+        element *p = A->first;
+
+        while(p != NULL)
+        {
+            if(p->value == value)
+            {
+                return 1;
+            }
+            p = p->next;
+        }
+        
+        return 0;
+    }
+
+    return -1; 
+}
