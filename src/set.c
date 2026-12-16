@@ -95,11 +95,20 @@ int remove_element(set *A, int value)
 
                 return 1;
             }
-            
+
             q = p;
             p = p->next;
         }
     }
 
     return 0;
+}
+
+int cardinality(set *A)
+{
+    if(A == NULL)
+    {
+        return -1;
+    }
+    return A->size;
 }
