@@ -353,6 +353,9 @@ int is_duplicated(set *A, int value)
     return -1; 
 }
 
+
+/* Auxiliary functions */
+
 void sort_elements(set *A)
 {
     if(A != NULL)
@@ -379,4 +382,33 @@ void sort_elements(set *A)
             }
         }
     }
+}
+
+set *clone_set(set *A)
+{
+    if(A != NULL)
+    {
+        set *B = create_set();
+        element *p = A->first;
+
+        if(B == NULL)
+        {
+            return NULL;
+        }
+
+        while(p != NULL)
+        {
+            if(insert_element(B, p->value) == 0)
+            {
+                delete_set(B);
+                return NULL;
+            }
+
+            p = p->next;
+        }
+
+        return B;
+    }
+
+    return NULL;
 }
