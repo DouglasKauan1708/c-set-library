@@ -39,6 +39,35 @@ void delete_set(set *A)
     }
 }
 
+void print_set(set *A)
+{
+    if(A != NULL)
+    {
+        element *p = A->first;
+    
+        printf("{");
+
+        while(p != NULL)
+        {
+            printf("%d", p->value);
+
+            if(p->next != NULL)
+            {
+                printf(" ");
+            }  
+
+            p = p->next;
+        }
+
+        printf("}\n");
+    }   
+
+    else
+    {
+        printf("ERROR: POINTER NOT INITIALIZED\n");
+    }
+}
+
 int insert_element(set *A, int value)
 {
     if(A != NULL && is_duplicated(A, value) == 0)
@@ -113,6 +142,9 @@ int cardinality(set *A)
     return A->size;
 }
 
+
+/* Set verifications functions */
+
 int is_empty(set *A)
 {
     if(A == NULL)
@@ -130,33 +162,4 @@ int is_empty(set *A)
         return 0;
     }
 
-}
-
-void print_set(set *A)
-{
-    if(A != NULL)
-    {
-        element *p = A->first;
-    
-        printf("{");
-
-        while(p != NULL)
-        {
-            printf("%d", p->value);
-
-            if(p->next != NULL)
-            {
-                printf(" ");
-            }  
-
-            p = p->next;
-        }
-        
-        printf("}\n");
-    }   
-
-    else
-    {
-        printf("ERROR: POINTER NOT INITIALIZED\n");
-    }
 }
