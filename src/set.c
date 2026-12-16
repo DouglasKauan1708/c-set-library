@@ -131,3 +131,32 @@ int is_empty(set *A)
     }
 
 }
+
+void print_set(set *A)
+{
+    if(A != NULL)
+    {
+        element *p = A->first;
+    
+        printf("{");
+
+        while(p != NULL)
+        {
+            printf("%d", p->value);
+
+            if(p->next != NULL)
+            {
+                printf(" ");
+            }  
+
+            p = p->next;
+        }
+        
+        printf("}\n");
+    }   
+
+    else
+    {
+        printf("ERROR: POINTER NOT INITIALIZED\n");
+    }
+}
