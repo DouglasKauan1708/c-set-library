@@ -34,6 +34,30 @@ void delete_set(set *A)
             free(p);
             p = q;
         }
+
         free(A);
     }
+}
+
+int insert_element(set *A, int value)
+{
+    if(A != NULL && is_duplicated(A, value) == 0)
+    {
+        element *e_p = malloc(sizeof(element));
+
+        if(e_p == NULL)
+        {
+            return 0;
+        }
+
+        e_p->value = value;
+        e_p->next = NULL;
+
+        e_p->next = A->first;
+        A->first = e_p;
+        A->size++;
+
+        return 1;
+    }
+    return 0;
 }
