@@ -112,3 +112,22 @@ int cardinality(set *A)
     }
     return A->size;
 }
+
+int is_empty(set *A)
+{
+    if(A == NULL)
+    {
+        return -1;
+    }
+
+    else if(A->first == NULL)
+    {
+        return 1;
+    }
+
+    else
+    {
+        return 0;
+    }
+
+}
