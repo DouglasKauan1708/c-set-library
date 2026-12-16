@@ -250,7 +250,7 @@ set *set_symmetric_difference(set *A, set *B)
             delete_set(D);
             return C;
         }
-        
+
         delete_set(C);
         delete_set(D);
         return NULL;
@@ -261,6 +261,57 @@ set *set_symmetric_difference(set *A, set *B)
 
 
 /* Set verifications functions */
+
+int is_equal(set *A, set *B)
+{
+    if(A != NULL && B != NULL)
+    {
+        set *C = clone_set(A);
+        set *D = clone_set(B);
+
+        if(C != NULL && D != NULL)
+        {
+            sort_elements(C);
+            sort_elements(D);
+
+            if(C->size != D->size)
+            {
+                delete_set(C);
+                delete_set(D);
+                return 0;
+            }
+
+            else
+            {
+                element *p_c = C->first;
+                element *p_d = D->first;
+
+                while(p_c != NULL)
+                {
+                    if(p_c->value != p_d->value)
+                    {
+                        delete_set(C);
+                        delete_set(D);
+                        return 0;
+                    }
+                    p_c = p_c->next;
+                    p_d = p_d->next;
+                }
+            }
+
+            delete_set(C);
+            delete_set(D);
+            return 1;
+
+        }
+
+        delete_set(C);
+        delete_set(D);
+        return -1;
+    }
+
+    return -1;
+}
 
 int is_empty(set *A)
 {
