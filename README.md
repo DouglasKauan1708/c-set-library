@@ -51,7 +51,7 @@ cd c-set-library
 Compile the example manually:
 
 ```bash
-gcc -Wall -Wextra -Iinclude src/set.c example/example.c -o example_program
+gcc -Wall -Wextra -Iinclude src/set.c examples/example.c -o example_program
 ```
 
 ## Usage
